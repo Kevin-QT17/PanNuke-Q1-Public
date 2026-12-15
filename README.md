@@ -6,6 +6,24 @@ A research framework for instance segmentation and classification of nuclei in h
 
 The [leakage audit](LEAKAGE_AUDIT.md) documents DINOv2 retrieval, independent image verification, benchmark results, and patient/slide provenance limits. The command-line implementation accepts an image collection you are authorized to audit.
 
+## Training and local runtimes
+
+Run `python -m src.public_demo` to verify the training interface on synthetic patches. Run `python -m src.check_training_resume` to compare uninterrupted and epoch-boundary resumed training with a weighted sampler. Use `--device cuda` on a compatible CUDA system. The test checks sample order, model and optimizer tensors, scheduler and scaler state, and Python, NumPy, PyTorch, sampler and loader RNG states. This fixture uses deterministic operations. Record model-specific nondeterminism separately.
+
+The shared trainer saves the best eligible, best unconstrained, minimum validation loss and latest checkpoints. Selections from the same epoch share a weights file through filesystem hard links when supported. The latest checkpoint additionally holds optimizer, scheduler, scaler, RNG and sampler state. Resume an interrupted run from that checkpoint with the same configuration and loader setup. A legacy weighted-sampler checkpoint without RNG state cannot recover the exact interrupted trajectory.
+
+### Use Colab as a local interface
+
+If the existing environment has Jupyter Notebook 7 and Jupyter Server, start it in a foreground terminal from your project directory. Use the same interpreter and local dependencies as your training environment.
+
+```powershell
+python -m notebook --no-browser --ServerApp.ip=127.0.0.1 --ServerApp.port=8888 --ServerApp.port_retries=0 --ServerApp.allow_origin=https://colab.research.google.com --ServerApp.allow_credentials=True
+```
+
+Keep Jupyter token authentication enabled. In Colab, choose **Connect → Connect to local runtime** and paste the loopback URL shown in the terminal into the connection dialog. Keep the token out of cells, logs and source control. Enable **Omit code cell output when saving** in Notebook settings before executing trusted project cells. Treat the local notebook as the authoritative file. Export any intended notebook edits with outputs cleared and review them before saving them locally. [Google Colab local runtime documentation](https://research.google.com/colaboratory/local-runtimes.html)
+
+Verify the connection with a small, trusted cell that checks the interpreter, local working directory and CUDA device. Test writing and deleting a disposable file in the intended local output directory. Run long jobs from a separate local foreground terminal. Artifacts then remain available when the browser disconnects.
+
 ## PanNuke dataset
 
 PanNuke is an H&E histology benchmark with **7,901 RGB patches** of **256 × 256 pixels**, covering **19 tissue types** and **five nucleus classes**. The classes are neoplastic, inflammatory, connective, dead, and epithelial. [PanNuke Dataset Extension](https://arxiv.org/abs/2003.10778) · [PanNuke release statistics](https://huggingface.co/datasets/RationAI/PanNuke)
