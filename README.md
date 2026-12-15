@@ -52,6 +52,8 @@ The walkthrough trains a small model on synthetic images, evaluates it, saves a 
 
 ## Use and citation
 
+For adapters that regress distances within sampled intervals, [the masked interval loss](src/lsp_radial.py) selects supervised elements before applying `log1p` and the hinge loss. It accepts unbounded upper intervals and returns a differentiable zero when a batch has no supervised elements. Prediction, matching and evaluation remain the adapter's responsibilities.
+
 See [research-use permissions](LICENSE.md) for this repository. The dataset follows [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and Warwick's usage rules. Cite both PanNuke publications when reporting work with the dataset. Cite the repository URL and the commit you used when reporting experiments with this framework.
 
 - Gamper et al. (2019), *PanNuke: An Open Pan-Cancer Histology Dataset for Nuclei Instance Segmentation and Classification*. [DOI](https://doi.org/10.1007/978-3-030-23937-4_2)
