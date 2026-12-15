@@ -4,6 +4,8 @@ A research framework for instance segmentation and classification of nuclei in h
 
 **Reproducibility scope.** The public release does not provide the team's internal split, manifest, or exact experiment configurations. It supports independent experiments on separately defined cohorts and reproduces the synthetic walkthrough. It does not reproduce the team's exact experiments or results.
 
+The [leakage audit](LEAKAGE_AUDIT.md) documents DINOv2 retrieval, independent image verification, benchmark results, and patient/slide provenance limits. The command-line implementation accepts an image collection you are authorized to audit.
+
 ## PanNuke dataset
 
 PanNuke is an H&E histology benchmark with **7,901 RGB patches** of **256 × 256 pixels**, covering **19 tissue types** and **five nucleus classes**. The classes are neoplastic, inflammatory, connective, dead, and epithelial. [PanNuke Dataset Extension](https://arxiv.org/abs/2003.10778) · [PanNuke release statistics](https://huggingface.co/datasets/RationAI/PanNuke)
