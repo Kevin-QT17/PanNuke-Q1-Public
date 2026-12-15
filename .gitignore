@@ -1,0 +1,13 @@
+__pycache__/
+.venv*/
+.ipynb_checkpoints/
+runs/
+*.zip
+*.npy
+*.npz
+*.parquet
+*.pt
+*.pth
+*.safetensors
+*.sqlite*
+.env*
