@@ -12,6 +12,8 @@ Run `python -m src.public_demo` to verify the training interface on synthetic pa
 
 The shared trainer saves the best eligible, best unconstrained, minimum validation loss and latest checkpoints. Selections from the same epoch share a weights file through filesystem hard links when supported. The latest checkpoint additionally holds optimizer, scheduler, scaler, RNG and sampler state. Resume an interrupted run from that checkpoint with the same configuration and loader setup. A legacy weighted-sampler checkpoint without RNG state cannot recover the exact interrupted trajectory.
 
+On Windows, use the same account for training and local reporting. Check that a second process under that account can open and replace a disposable summary in the output directory before a long run. Save validation metrics and inference timings before plotting. Use `MPLBACKEND=Agg` for unattended Matplotlib rendering, and record plotting and publication separately from training and checkpoint selection. A saved checkpoint and its epoch history can be used to rebuild plots after a rendering failure.
+
 ### Use Colab as a local interface
 
 If the existing environment has Jupyter Notebook 7 and Jupyter Server, start it in a foreground terminal from your project directory. Use the same interpreter and local dependencies as your training environment.
