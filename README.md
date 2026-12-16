@@ -14,6 +14,8 @@ The shared trainer saves the best eligible, best unconstrained, minimum validati
 
 On Windows, use the same account for training and local reporting. Check that a second process under that account can open and replace a disposable summary in the output directory before a long run. Save validation metrics and inference timings before plotting. Use `MPLBACKEND=Agg` for unattended Matplotlib rendering, and record plotting and publication separately from training and checkpoint selection. A saved checkpoint and its epoch history can be used to rebuild plots after a rendering failure.
 
+With Matplotlib available, `src.learning_curves.plot_curves` renders the shared history with a headless canvas. It marks the eligible, unconstrained and minimum-validation-loss checkpoints and accepts optional gradient summaries. The figure uses saved metrics and can be rebuilt on CPU.
+
 ### Use Colab as a local interface
 
 If the existing environment has Jupyter Notebook 7 and Jupyter Server, start it in a foreground terminal from your project directory. Use the same interpreter and local dependencies as your training environment.
